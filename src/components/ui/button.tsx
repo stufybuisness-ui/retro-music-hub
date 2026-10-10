@@ -9,6 +9,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        record: "rounded-none border border-foreground bg-primary text-primary-foreground uppercase font-mono text-xs hover:bg-foreground shadow-[3px_3px_0_var(--foreground)]",
+        ticket: "rounded-none border border-foreground bg-secondary text-secondary-foreground uppercase font-mono text-xs hover:bg-secondary/80",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
