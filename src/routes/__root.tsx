@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Disc3, ArrowUpRight } from "lucide-react";
 
 function NotFoundComponent() {
   return (
@@ -78,14 +79,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "STUC MUSIC — Find your groove" },
+      { name: "description", content: "Music learning, culture, and creative careers, on the record." },
+      { property: "og:title", content: "STUC MUSIC" },
+      { property: "og:description", content: "Find your groove. Build your sound." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -93,6 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Roboto+Serif:opsz,wdth,wght@8..144,75,800;8..144,75,900&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -120,8 +120,18 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <header className="site-header">
+        <Link to="/" className="brand" aria-label="STUC MUSIC home"><Disc3 strokeWidth={2.5} /><span>STUC MUSIC<span className="brand-dot">®</span></span></Link>
+        <nav aria-label="Main navigation">
+          <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "nav-active" }}>LEARN</Link>
+          <Link to="/explore" activeProps={{ className: "nav-active" }}>EXPLORE</Link>
+          <Link to="/profile" activeProps={{ className: "nav-active" }}>PROFILE</Link>
+        </nav>
+        <span className="header-note">INDEPENDENT MINDS.<br />ORIGINAL SOUNDS.</span>
+        <Link to="/profile" className="avatar-link" aria-label="Your profile">S<ArrowUpRight size={12} /></Link>
+      </header>
       <Outlet />
+      <footer className="site-footer"><span><Disc3 size={16} /> STUC MUSIC © 2026</span><span>FOR THE LOVE OF THE RECORD.</span><span>MADE TO BE PLAYED. <ArrowUpRight size={14} /></span></footer>
     </QueryClientProvider>
   );
 }
